@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stationery Store | Tayyab Kazi</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #fffbeb; color: #222; }
+    nav { background: #b45309; color: #fff; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    nav a { color: #fef3c7; text-decoration: none; margin-left: 15px; font-size: 14px; }
+    nav a:hover { color: #fff; }
+    .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+    .filters { margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .filters button { padding: 8px 14px; border: 1px solid #b45309; background: #fff; color: #b45309; cursor: pointer; border-radius: 4px; }
+    .filters button.active, .filters button:hover { background: #b45309; color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+    .card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .card img { width: 100%; height: 150px; object-fit: cover; }
+    .card-body { padding: 14px; }
+    .add-btn { margin-top: 8px; width: 100%; padding: 8px; background: #d97706; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    .cart-bar { background: #fff; padding: 15px; border-radius: 8px; margin-top: 25px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    footer { background: #b45309; color: #fef3c7; text-align: center; padding: 16px; margin-top: 40px; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <strong>Dollar &amp; Mercury Stationery</strong>
+    <div>
+      <a href="#itemGrid">Catalog</a>
+      <a href="index.html">Main Hub</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 style="margin-bottom:15px;">Stationery Catalog</h1>
+    <div class="filters">
+      <button class="active" onclick="filterItems('all', this)">All</button>
+      <button onclick="filterItems('Dollar', this)">Dollar</button>
+      <button onclick="filterItems('Mercury', this)">Mercury</button>
+      <button onclick="filterItems('General', this)">General</button>
+    </div>
+
+    <div class="grid" id="itemGrid"></div>
+
+    <div class="cart-bar">
+      <strong>Cart Preview:</strong> <span id="cartCount">0</span> items | Total: <strong>PKR <span id="cartTotal">0</span></strong>
+    </div>
+  </div>
+
+  <footer>
+    <p>Stationery Store &copy; 2026 Tayyab Kazi</p>
+  </footer>
+
+  <script>
+    const items = [
+      { name: "Dollar Clipper Ballpoint (Box of 12)", brand: "Dollar", price: 360, img: "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=600&q=80" },
+      { name: "Dollar Permanent Marker", brand: "Dollar", price: 120, img: "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=600&q=80" },
+      { name: "Mercury Color Pencils (12 Shades)", brand: "Mercury", price: 280, img: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&q=80" },
+      { name: "Mercury Geometry Box", brand: "Mercury", price: 450, img: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80" },
+      { name: "A4 Copy Paper Ream (500 Sheets)", brand: "General", price: 1150, img: "https://images.unsplash.com/photo-1586075010923-2dd4570fb338?w=600&q=80" },
+      { name: "Hardbound Register", brand: "General", price: 320, img: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&q=80" }
+    ];
+
+    let cartCount = 0;
+    let cartTotal = 0;
+
+    function renderItems(brand = 'all') {
+      const grid = document.getElementById('itemGrid');
+      grid.innerHTML = "";
+      items.filter(i => brand === 'all' || i.brand === brand).forEach(i => {
+        grid.innerHTML += `
+          <div class="card">
+            <img src="${i.img}" alt="${i.name}">
+            <div class="card-body">
+              <h3>${i.name}</h3>
+              <p style="font-size:13px; color:#666;">Brand: ${i.brand}</p>
+              <p style="font-weight:bold; margin-top:4px;">PKR ${i.price}</p>
+              <button class="add-btn" onclick="addToCart(${i.price})">Add to Cart</button>
+            </div>
+          </div>`;
+      });
+    }
+
+    function filterItems(brand, btn) {
+      document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderItems(brand);
+    }
+
+    function addToCart(price) {
+      cartCount++;
+      cartTotal += price;
+      document.getElementById('cartCount').innerText = cartCount;
+      document.getElementById('cartTotal').innerText = cartTotal;
+    }
+
+    renderItems();
+  </script>
+
+</body>
+</html>

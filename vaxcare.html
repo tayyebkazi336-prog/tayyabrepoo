@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaxCare | Vaccination Management System</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #0b0b0d; color: #f5f5f5; }
+    nav { background: #000; border-bottom: 2px solid #dc2626; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    nav .brand { color: #dc2626; font-size: 20px; font-weight: bold; }
+    nav a { color: #e5e5e5; text-decoration: none; margin-left: 16px; font-size: 14px; }
+    nav a:hover { color: #dc2626; }
+    .hero { text-align: center; padding: 55px 20px; background: linear-gradient(180deg, #16161a 0%, #0b0b0d 100%); border-bottom: 1px solid #2a2a30; }
+    .hero h1 { font-size: 34px; margin-bottom: 10px; color: #fff; }
+    .hero h1 span { color: #dc2626; }
+    .hero p { color: #a3a3a3; max-width: 620px; margin: 0 auto 20px; }
+    .hero img { max-width: 720px; width: 100%; height: 240px; object-fit: cover; border-radius: 8px; border: 2px solid #dc2626; }
+    .container { max-width: 1050px; margin: 35px auto; padding: 0 20px; }
+    h2 { margin-bottom: 15px; border-left: 4px solid #dc2626; padding-left: 10px; color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 35px; }
+    .card { background: #141418; border: 1px solid #2a2a30; border-radius: 8px; padding: 18px; }
+    .card h3 { color: #dc2626; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: #d4d4d4; line-height: 1.5; }
+    form { background: #141418; padding: 20px; border: 1px solid #dc2626; border-radius: 8px; margin-bottom: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    input, select, button { padding: 10px; border: 1px solid #3f3f46; border-radius: 4px; font-size: 14px; background: #0b0b0d; color: #fff; }
+    button { background: #dc2626; border: none; color: #fff; cursor: pointer; font-weight: bold; }
+    button:hover { background: #b91c1c; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; background: #141418; }
+    th, td { border: 1px solid #2a2a30; padding: 10px; text-align: left; font-size: 14px; }
+    th { background: #dc2626; color: #fff; }
+    .status-msg { margin-top: 8px; font-size: 13px; color: #4ade80; }
+    footer { background: #000; border-top: 1px solid #2a2a30; color: #a3a3a3; text-align: center; padding: 16px; margin-top: 40px; font-size: 13px; }
+    footer a { color: #dc2626; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="brand">VaxCare+</div>
+    <div>
+      <a href="#hospital">Hospital</a>
+      <a href="#child">Child</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#login">Login</a>
+      <a href="index.html">Main Hub</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>VaxCare <span>Vaccination Management</span></h1>
+    <p>Black &amp; Red Hospital Portal for child immunization tracking, hospital reception, and appointment booking.</p>
+    <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=800&q=80" alt="Hospital Interior">
+  </section>
+
+  <div class="container">
+    <section id="hospital">
+      <h2>Hospital Reception &amp; Centers</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>City General Hospital</h3>
+          <p>24/7 Pediatric Immunization Desk &bull; Emergency Cold-Chain Storage Active</p>
+        </div>
+        <div class="card">
+          <h3>Al-Shifa Medical Center</h3>
+          <p>Mon–Sat (9:00 AM – 6:00 PM) &bull; Polio, BCG &amp; Hepatitis B Available</p>
+        </div>
+        <div class="card">
+          <h3>Crescent Child Clinic</h3>
+          <p>Walk-in &amp; Scheduled Vaccinations &bull; Digital Certificate Issued</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="child">
+      <h2>Child Vaccination Booking</h2>
+      <form id="vaxForm">
+        <input type="text" id="childName" placeholder="Child Name" required />
+        <input type="number" id="age" placeholder="Age (Years)" min="0" required />
+        <select id="vaccine" required>
+          <option value="">Select Vaccine</option>
+          <option value="BCG">BCG</option>
+          <option value="Polio (OPV)">Polio (OPV)</option>
+          <option value="Hepatitis B">Hepatitis B</option>
+          <option value="Measles / MMR">Measles / MMR</option>
+          <option value="DPT Booster">DPT Booster</option>
+        </select>
+        <input type="date" id="date" required />
+        <button type="submit">Book Vaccine</button>
+      </form>
+    </section>
+
+    <section id="schedule">
+      <h2>Vaccination Schedule</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Child Name</th>
+            <th>Age</th>
+            <th>Vaccine</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="vaxTable">
+          <tr>
+            <td>Ali Ahmed</td>
+            <td>2</td>
+            <td>Polio (OPV)</td>
+            <td>2026-12-28</td>
+            <td>Scheduled</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="login" style="margin-top:35px;">
+      <h2>Staff / Parent Login</h2>
+      <form id="loginForm">
+        <input type="text" id="loginUser" placeholder="Username or Email" required />
+        <input type="password" id="loginPass" placeholder="Password" required />
+        <select id="loginRole">
+          <option value="Parent">Parent</option>
+          <option value="Hospital Staff">Hospital Staff</option>
+          <option value="Admin">Admin</option>
+        </select>
+        <button type="submit">Login</button>
+      </form>
+      <div id="loginMsg" class="status-msg"></div>
+    </section>
+  </div>
+
+  <footer>
+    <p>VaxCare Vaccination Management System &copy; 2026 Tayyab Kazi | <a href="index.html">Back to Main Hub</a></p>
+  </footer>
+
+  <script>
+    document.getElementById('vaxForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('childName').value;
+      const age = document.getElementById('age').value;
+      const vaccine = document.getElementById('vaccine').value;
+      const date = document.getElementById('date').value;
+      const row = document.createElement('tr');
+      row.innerHTML = `<td>${name}</td><td>${age}</td><td>${vaccine}</td><td>${date}</td><td>Confirmed</td>`;
+      document.getElementById('vaxTable').appendChild(row);
+      this.reset();
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const user = document.getElementById('loginUser').value;
+      const role = document.getElementById('loginRole').value;
+      document.getElementById('loginMsg').innerText = `Logged in as ${user} (${role}).`;
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>

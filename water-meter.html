@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siemens MAG 8000 Water Meter | Tayyab Kazi</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #eef6f7; color: #1f2937; }
+    nav { background: #00646e; color: #fff; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    nav a { color: #d1fae5; text-decoration: none; margin-left: 15px; font-size: 14px; }
+    nav a:hover { color: #fff; }
+    .container { max-width: 1000px; margin: 35px auto; padding: 0 20px; }
+    .hero-card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.08); display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 30px; }
+    .hero-card img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; }
+    .hero-text { padding: 25px; display: flex; flex-direction: column; justify-content: center; }
+    .hero-text h1 { color: #00646e; margin-bottom: 10px; }
+    .models-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-bottom: 30px; }
+    .model-card { background: #fff; border-radius: 8px; padding: 18px; border-top: 4px solid #00646e; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .model-card h3 { color: #00646e; margin-bottom: 8px; }
+    .model-card ul { padding-left: 18px; font-size: 14px; color: #374151; line-height: 1.6; }
+    .calc-box { background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+    .calc-box h2 { margin-bottom: 15px; color: #00646e; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 15px; }
+    input, button { padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 14px; width: 100%; }
+    button { background: #00646e; color: #fff; cursor: pointer; font-weight: bold; border: none; }
+    button:hover { background: #004c54; }
+    .result { margin-top: 15px; padding: 15px; background: #ecfeff; border-left: 4px solid #00646e; font-size: 15px; }
+    @media(max-width: 700px) { .hero-card { grid-template-columns: 1fr; } }
+    footer { background: #00646e; color: #d1fae5; text-align: center; padding: 16px; margin-top: 40px; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <strong>Siemens MAG 8000</strong>
+    <div>
+      <a href="#models">Sizes (1&quot;, 2&quot;, 3&quot;)</a>
+      <a href="#calculator">Calculator</a>
+      <a href="index.html">Main Hub</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="hero-card">
+      <!-- Replace src below with your local Siemens MAG 8000 photo (e.g. mag8000.jpg) -->
+      <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=700&q=80" alt="Siemens MAG 8000 Water Flow Meter">
+      <div class="hero-text">
+        <h1>Siemens MAG 8000 Water Meter</h1>
+        <p><strong>Series:</strong> Battery-Operated Electromagnetic Water Meter</p>
+        <p style="margin-top:8px; font-size:14px; color:#4b5563;">Designed for municipal water supply, residential complexes, and industrial billing with IP68 protection and high accuracy.</p>
+      </div>
+    </div>
+
+    <h2 id="models" style="color:#00646e; margin-bottom:14px;">Available Sizes</h2>
+    <div class="models-grid">
+      <div class="model-card">
+        <h3>1 Inch (DN25)</h3>
+        <ul>
+          <li>Application: Homes &amp; Small Shops</li>
+          <li>Flow Range: Up to 16 m&sup3;/h</li>
+          <li>Power: Long-life Battery (up to 6–10 yrs)</li>
+        </ul>
+      </div>
+      <div class="model-card">
+        <h3>2 Inch (DN50)</h3>
+        <ul>
+          <li>Application: Apartments &amp; Commercial Buildings</li>
+          <li>Flow Range: Up to 63 m&sup3;/h</li>
+          <li>Protection: IP68 Submersible</li>
+        </ul>
+      </div>
+      <div class="model-card">
+        <h3>3 Inch (DN80)</h3>
+        <ul>
+          <li>Application: Industrial &amp; Municipal Lines</li>
+          <li>Flow Range: Up to 160 m&sup3;/h</li>
+          <li>Data Output: Pulse / Modbus Ready</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="calc-box" id="calculator">
+      <h2>Water Usage &amp; Billing Calculator</h2>
+      <div class="form-grid">
+        <div>
+          <label>Previous Reading (m&sup3;)</label>
+          <input type="number" id="prevReading" placeholder="e.g. 120" value="120" />
+        </div>
+        <div>
+          <label>Current Reading (m&sup3;)</label>
+          <input type="number" id="currReading" placeholder="e.g. 155" value="155" />
+        </div>
+        <div>
+          <label>Rate per m&sup3; (PKR)</label>
+          <input type="number" id="rate" placeholder="e.g. 85" value="85" />
+        </div>
+      </div>
+      <button onclick="calculateBill()">Calculate Water Bill</button>
+      <div class="result" id="billResult">Click "Calculate Water Bill" to see usage and estimated cost.</div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Siemens MAG 8000 Module &copy; 2026 Tayyab Kazi</p>
+  </footer>
+
+  <script>
+    function calculateBill() {
+      const prev = parseFloat(document.getElementById('prevReading').value) || 0;
+      const curr = parseFloat(document.getElementById('currReading').value) || 0;
+      const rate = parseFloat(document.getElementById('rate').value) || 0;
+      const res = document.getElementById('billResult');
+      if (curr < prev) {
+        res.innerHTML = "<strong>Error:</strong> Current reading cannot be less than previous reading.";
+        return;
+      }
+      const usage = curr - prev;
+      const total = usage * rate;
+      res.innerHTML = `<strong>Usage:</strong> ${usage.toFixed(2)} m&sup3; (${(usage * 1000).toLocaleString()} Liters) <br> <strong>Estimated Bill:</strong> PKR ${total.toLocaleString()}`;
+    }
+  </script>
+
+</body>
+</html>
